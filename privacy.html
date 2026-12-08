@@ -18,11 +18,11 @@
 </nav>
 <main>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective date: December 3, 2026</p>
+<p class="meta">Effective date: December 8, 2026</p>
 <p>This policy explains what happens to your information when you use Soft Era: 75 Day Challenge (&ldquo;Soft Era&rdquo;, &ldquo;the app&rdquo;), published by Burak Koç (&ldquo;the developer&rdquo;, &ldquo;we&rdquo;). The short version: your journal belongs to you, and we cannot see it.</p>
 
-<h2>No account, no server</h2>
-<p>Soft Era has no account and no sign-in. The developer does not run a server that stores your journal.</p>
+<h2>No account, and no server for your journal</h2>
+<p>Soft Era has no account and no sign-in. The developer does not run a server that stores your journal. The only server the developer runs is the small gift service described below, and it never receives your journal, notes or photos.</p>
 
 <h2>Your journal data</h2>
 <p>Your challenge, rules, daily check-ins, notes, moods and progress photos are stored on your device. If you have iCloud turned on for the app, they are also stored in your own private iCloud, using Apple&rsquo;s CloudKit private database. That data is tied to your Apple ID and lives in your iCloud storage. The developer cannot see or access it.</p>
@@ -33,8 +33,20 @@
 <h2>Notifications and Face ID</h2>
 <p>Reminders are local notifications scheduled on your device. Soft Era does not use a push notification server. If you turn on the optional Face ID lock, authentication is handled by iOS; the app never receives your biometric data.</p>
 
-<h2>Subscriptions and RevenueCat</h2>
-<p>Subscriptions are sold through Apple&rsquo;s App Store. To check whether you have an active subscription and to unlock access, Soft Era uses RevenueCat. RevenueCat processes an anonymous app user ID and your purchase history. It does not receive your journal, notes or photos. We do not receive your payment details; Apple handles payment.</p>
+<h2>Purchases and RevenueCat</h2>
+<p>The 75-day pass, the Pass for two and Soft Era Premium are sold through Apple&rsquo;s App Store. Soft Era uses RevenueCat to make and restore purchases and to check whether you have an active subscription. RevenueCat processes an anonymous app user ID and your purchase history. It does not receive your journal, notes or photos.</p>
+<p>Whether a 75-day pass covers your current challenge is worked out on your device, from Apple&rsquo;s signed purchase records (StoreKit) and your challenge data. This check is not sent anywhere.</p>
+<p>We do not receive your payment details; Apple handles payment.</p>
+
+<h2>Friend&rsquo;s pass and gift service (Cloudflare)</h2>
+<p>After you buy the Pass for two, or when you open the gift for a friend at the end of a completed challenge, the app fetches a free 75-day pass for your friend in the form of an Apple one-time offer code. It gets the code from a small gift service run by the developer on Cloudflare Workers, with a Cloudflare D1 database. Cloudflare acts as the hosting provider and processes this data on the developer&rsquo;s behalf.</p>
+<ul>
+<li>What the app sends: the type of gift and Apple&rsquo;s signed record of the qualifying purchase (a StoreKit signed transaction: your Pass for two, or the pass or subscription that covered your challenge). This record is created and signed by Apple and contains details of that purchase, such as the product, the purchase date and Apple&rsquo;s transaction identifiers. The service uses it only to check with Apple&rsquo;s signature that the purchase is genuine, belongs to Soft Era, has not been refunded and qualifies for a gift. The app also asks the service, without sending any purchase data, whether codes are currently available.</li>
+<li>What the service stores: for each code it hands out, a one-way (SHA-256) hash derived from the purchase&rsquo;s original transaction identifier, the type of gift and the time it was handed out. The transaction identifier itself and the signed record are not stored or logged. This lets the service give the same purchase the same code again, instead of a second one. These records are kept for as long as the gift service runs.</li>
+<li>Abuse protection: to limit how often codes can be requested, the service keeps a hashed counter based on your IP address (for IPv6, the network prefix). These counters are deleted automatically by a daily clean-up once they are more than a day old.</li>
+<li>What is not involved: no name, email address, Apple Account details, account or sign-in. The service cannot see your journal, and it does not know who your friend is; you send the code yourself, with any app you choose.</li>
+</ul>
+<p>The code you receive is also kept on your device, so you can send it again without asking for a new one. As with any web request, Cloudflare processes standard request information, such as your IP address, to deliver the request and may keep standard request logs for a limited time.</p>
 
 <h2>Anonymous analytics</h2>
 <p>Soft Era uses TelemetryDeck, a privacy-focused analytics service, to understand in general how the app is used, for example which screens are opened. The data is anonymous. It does not use advertising identifiers, does not track you across other apps or websites, and does not contain your notes, photos or personal details.</p>
