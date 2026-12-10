@@ -18,11 +18,11 @@
 </nav>
 <main>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective date: December 9, 2026</p>
+<p class="meta">Effective date: December 10, 2026</p>
 <p>This policy explains what happens to your information when you use Soft Era: 75 Day Challenge (&ldquo;Soft Era&rdquo;, &ldquo;the app&rdquo;), published by Burak Koç (&ldquo;the developer&rdquo;, &ldquo;we&rdquo;). The short version: your journal belongs to you, and we cannot see it.</p>
 
 <h2>No account, and no server for your journal</h2>
-<p>Soft Era has no account and no sign-in. The developer does not run a server that stores your journal. The only server the developer runs is the small gift service described below, and it never receives your journal, notes or photos.</p>
+<p>Soft Era has no account and no sign-in. The developer does not run a server that stores your journal. The developer runs two small services, both described below: the gift service, and the Groups service, which you only use if you create or join a group. Neither ever receives your journal, notes or photos.</p>
 
 <h2>Your journal data</h2>
 <p>Your challenge, rules, daily check-ins, notes, moods and progress photos are stored on your device. If you have iCloud turned on for the app, they are also stored in your own private iCloud, using Apple&rsquo;s CloudKit private database. That data is tied to your Apple ID and lives in your iCloud storage. The developer cannot see or access it.</p>
@@ -48,6 +48,24 @@
 </ul>
 <p>The code you receive is also kept on your device, so you can send it again without asking for a new one. As with any web request, Cloudflare processes standard request information, such as your IP address, to deliver the request and may keep standard request logs for a limited time.</p>
 
+<h2 id="groups">Groups (Cloudflare)</h2>
+<p>Groups are optional. If you create or join a group, the app talks to a Groups service run by the developer on Cloudflare Workers, with a Cloudflare D1 database. Cloudflare acts as the hosting provider and processes this data on the developer&rsquo;s behalf.</p>
+<ul>
+<li>Your membership: when you first use Groups, the app creates a key pair on your device (in the Secure Enclave when your device has one) and sends the public key to the service, together with Apple&rsquo;s signed record of your pass or subscription (a StoreKit signed transaction), which shows that you have one. The service checks Apple&rsquo;s signature, stores a one-way (SHA-256) hash of the purchase identity instead of the transaction identifier, and gives you a random member ID. Every later request is signed with the key on your device. No name, e-mail address, phone number, password or Apple Account details are involved.</li>
+<li>What your group sees: the nickname you choose, the flower the service assigns you, your challenge day, how many of your rules you have done today and whether you finished the day, your current streak, and, only if you turn it on, the names of your rules. Missed days are never shown. Hosts also share the group&rsquo;s name, code, Day 1 and their note. The service keeps a short daily history (day number and whether you finished it) for the group&rsquo;s end-of-run summary, which shows totals and flowers, not nicknames.</li>
+<li>Who can see it: only members of the same group. The service checks membership on every request and does not publish group data. People you block and you cannot see each other.</li>
+<li>Cheers, blocks and mutes: the service stores the preset cheers you send and receive (who sent them, to whom, and when), and the members you have blocked or muted.</li>
+<li>Reports: if you report someone, the service stores the report: the reason, the reported nickname or note as it was at that moment, the group, and the member IDs of who reported and who was reported. The developer is notified by e-mail with the group name, the reason, the reported text and the member&rsquo;s nickname, so the report can be reviewed. Your identity as the reporter is not shown to the reported member.</li>
+<li>Bans: if a user is banned from Groups, a one-way hash of their purchase identity is kept so the ban can be enforced, for as long as the Groups service runs.</li>
+<li>Abuse protection: to limit how often requests can be made, the service keeps hashed counters based on your member ID or IP address (for IPv6, the network prefix), deleted automatically after two days, and a hash of each signed request for ten minutes to stop it being replayed. As with any web request, Cloudflare processes standard request information, such as your IP address, and may keep standard request logs for a limited time.</li>
+</ul>
+<p>How long it is kept, and how to delete it:</p>
+<ul>
+<li>Cheers are deleted after 30 days (the group keeps only the count). Daily history is deleted after 400 days.</li>
+<li>When a group is closed, its code is released after 30 days and the group, its memberships, cheers and reports are deleted after 90 days. When a group&rsquo;s 75 days end, its code is released after 30 days and everything is deleted 365 days after its Day 75.</li>
+<li>Leaving a group stops sharing anything new with it. To delete everything the Groups service holds about you at once, open Settings in the app, then Groups &amp; privacy, then Delete my group data. This deletes your member ID, nickname, memberships, progress, the cheers you sent and received, your blocks and mutes, and the reports made by you or about you, and it closes the groups you host. It works even if you have been banned; the ban hash described above stays.</li>
+</ul>
+
 <h2>Anonymous analytics</h2>
 <p>Soft Era uses TelemetryDeck, a privacy-focused analytics service, to understand in general how the app is used, for example which screens are opened. The data is anonymous. It does not use advertising identifiers, does not track you across other apps or websites, and does not contain your notes, photos or personal details.</p>
 
@@ -61,6 +79,7 @@
 <h2>Your choices and control</h2>
 <ul>
 <li>In the app, open Settings to export all your data or to delete all your data.</li>
+<li>To delete your Groups data, open Settings, then Groups &amp; privacy, then Delete my group data.</li>
 <li>Deleting the app removes the data stored locally on your device.</li>
 <li>Data in iCloud is managed in your device&rsquo;s iCloud settings (Settings, your name, iCloud).</li>
 </ul>
